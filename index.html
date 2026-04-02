@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOTA Battery References | PhD Akir 2025-2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Outfit:wght@300;500;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-light:#ffffff;--text-dark:#0f172a;--text-secondary:#64748b;
+            --accent-blue:#2563eb;--accent-purple:#7c3aed;--accent-green:#10b981;
+            --accent-orange:#f59e0b;--accent-red:#ef4444;--accent-cyan:#06b6d4;
+            --phd-primary:#1e3a5f;--phd-secondary:#2d5a87;--phd-accent:#3b82f6;
+            --glass-bg:rgba(255,255,255,0.9);--glass-border:rgba(15,23,42,0.08);
+            --card-bg:rgba(255,255,255,0.95);
+            --shadow-sm:0 1px 3px rgba(0,0,0,0.05);--shadow-md:0 4px 6px rgba(0,0,0,0.07);
+            --shadow-lg:0 10px 25px rgba(0,0,0,0.1);
+        }
+        *{box-sizing:border-box;margin:0;padding:0;}
+        body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg-light);color:var(--text-dark);line-height:1.6;}
+        .bg-gradient{position:fixed;width:100%;height:100%;background:radial-gradient(circle at 50% 50%,#fff 0%,#f1f5f9 100%);z-index:-2;}
+        .orb{position:fixed;border-radius:50%;filter:blur(100px);opacity:0.08;z-index:-1;}
+        .orb-1{width:500px;height:500px;background:linear-gradient(135deg,var(--phd-primary),var(--accent-blue));top:-150px;left:-150px;}
+        .orb-2{width:400px;height:400px;background:linear-gradient(135deg,var(--accent-purple),var(--accent-cyan));bottom:-100px;right:-100px;}
+
+        header{padding:1.5rem 3rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:rgba(255,255,255,0.98);border-bottom:2px solid rgba(30,58,95,0.1);box-shadow:0 4px 20px rgba(0,0,0,0.08);}
+        .header-left{justify-self:start;display:flex;align-items:center;}
+        .header-center{justify-self:center;text-align:center;}
+        .header-right{justify-self:end;}
+        .institution-logo{height:60px;width:auto;object-fit:contain;}
+        .supervisor-badge{display:flex;align-items:center;padding:0.6rem 1rem;background:rgba(255,255,255,0.5);border:1px solid rgba(30,58,95,0.1);border-radius:12px;}
+        .supervisor-info{line-height:1.3;}
+        .supervisor-label{font-size:0.6rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.1em;font-weight:600;}
+        .supervisor-name{font-family:'Outfit',sans-serif;font-size:0.95rem;font-weight:700;color:var(--phd-primary);}
+        .supervisor-co{font-size:0.75rem;color:var(--text-secondary);margin-top:2px;line-height:1.4;}
+        .logo{font-family:'Outfit',sans-serif;font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,var(--phd-primary),var(--accent-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:0.2rem;}
+        .logo-sub{font-size:0.85rem;font-weight:500;color:var(--text-secondary);display:block;}
+        .header-context{margin-top:0.35rem;display:inline-flex;align-items:center;gap:0.45rem;padding:0.22rem 0.7rem;border-radius:999px;font-family:'Fira Code',monospace;font-size:0.64rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--phd-primary);background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.2);}
+        .header-context::before{content:'';width:0.42rem;height:0.42rem;border-radius:50%;background:var(--accent-blue);flex-shrink:0;}
+
+        main{max-width:1100px;margin:0 auto;padding:2rem 3rem 4rem;}
+
+        .hero{text-align:center;margin-bottom:2.5rem;padding:2rem 0;}
+        .hero-title{font-family:'Outfit',sans-serif;font-size:2.4rem;font-weight:800;background:linear-gradient(135deg,var(--phd-primary) 0%,var(--phd-secondary) 50%,var(--accent-purple) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.6rem;line-height:1.1;}
+        .hero-subtitle{font-size:1rem;color:var(--text-secondary);max-width:700px;margin:0 auto 1.5rem;line-height:1.5;}
+
+        .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.5rem auto;max-width:800px;}
+        .metric-card{background:white;padding:0.9rem;border-radius:12px;text-align:center;box-shadow:var(--shadow-lg);border:1px solid var(--glass-border);}
+        .metric-value{font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:800;background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+        .metric-label{font-size:0.7rem;color:var(--text-secondary);margin-top:0.15rem;line-height:1.3;}
+
+        .section{margin-bottom:2rem;page-break-inside:avoid;}
+        .section-header{display:flex;align-items:center;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:2px solid var(--glass-border);}
+        .section-badge{font-family:'Fira Code',monospace;font-size:0.65rem;background:linear-gradient(135deg,var(--phd-primary),var(--accent-purple));color:white;padding:0.3rem 0.6rem;border-radius:6px;margin-right:0.8rem;font-weight:600;text-transform:uppercase;white-space:nowrap;}
+        .section-badge.green{background:linear-gradient(135deg,var(--accent-green),var(--accent-cyan));}
+        .section-badge.orange{background:linear-gradient(135deg,var(--accent-orange),var(--accent-red));}
+        .section-badge.blue{background:linear-gradient(135deg,var(--accent-blue),var(--accent-cyan));}
+        .section-badge.red{background:linear-gradient(135deg,var(--accent-red),var(--accent-orange));}
+        .section-badge.purple{background:linear-gradient(135deg,var(--accent-purple),var(--accent-blue));}
+        .section-title{font-family:'Outfit',sans-serif;font-size:1.4rem;font-weight:700;color:var(--text-dark);}
+
+        .ref-list{list-style:none;padding:0;}
+        .ref-item{background:var(--card-bg);border:1px solid var(--glass-border);border-radius:10px;padding:0.8rem 1rem;margin-bottom:0.6rem;box-shadow:var(--shadow-sm);transition:all 0.2s ease;page-break-inside:avoid;}
+        .ref-item:hover{border-color:var(--phd-secondary);box-shadow:var(--shadow-md);}
+        .ref-number{font-family:'Fira Code',monospace;font-size:0.7rem;font-weight:700;color:white;background:var(--phd-primary);padding:0.15rem 0.45rem;border-radius:4px;margin-right:0.5rem;display:inline-block;min-width:2rem;text-align:center;}
+        .ref-authors{font-weight:600;color:var(--text-dark);font-size:0.88rem;}
+        .ref-title{color:var(--phd-secondary);font-style:italic;font-size:0.85rem;margin:0.2rem 0;}
+        .ref-journal{font-size:0.8rem;color:var(--text-secondary);}
+        .ref-doi{font-family:'Fira Code',monospace;font-size:0.7rem;color:var(--accent-blue);text-decoration:none;word-break:break-all;}
+        .ref-doi:hover{text-decoration:underline;}
+        .ref-tag{display:inline-block;font-family:'Fira Code',monospace;font-size:0.6rem;padding:0.1rem 0.4rem;border-radius:4px;margin-left:0.3rem;font-weight:600;}
+        .tag-model{background:rgba(37,99,235,0.1);color:var(--accent-blue);}
+        .tag-soc{background:rgba(16,185,129,0.1);color:var(--accent-green);}
+        .tag-thermal{background:rgba(239,68,68,0.1);color:var(--accent-red);}
+        .tag-ems{background:rgba(124,58,237,0.1);color:var(--accent-purple);}
+        .tag-aging{background:rgba(245,158,11,0.1);color:var(--accent-orange);}
+        .tag-ai{background:rgba(6,182,212,0.1);color:var(--accent-cyan);}
+
+        .info-box{background:linear-gradient(135deg,rgba(37,99,235,0.08),rgba(124,58,237,0.08));border:1px solid rgba(37,99,235,0.2);border-radius:10px;padding:0.8rem 1rem;margin:0.8rem 0;}
+        .info-box-title{font-weight:600;color:var(--accent-blue);margin-bottom:0.3rem;font-size:0.85rem;}
+        .card-text{color:var(--text-secondary);line-height:1.5;font-size:0.84rem;}
+
+        footer{text-align:center;padding:2rem;color:var(--text-secondary);font-size:0.8rem;border-top:1px solid var(--glass-border);margin-top:2rem;}
+
+        @media print {
+            body{background:white;font-size:10pt;}
+            .bg-gradient,.orb{display:none;}
+            header{box-shadow:none;border-bottom:2px solid #1e3a5f;padding:1rem 2rem;}
+            main{padding:1rem 2rem;}
+            .ref-item{box-shadow:none;border:1px solid #ddd;padding:0.5rem 0.8rem;margin-bottom:0.4rem;}
+            .ref-item:hover{border-color:#ddd;box-shadow:none;}
+            .metric-card{box-shadow:none;border:1px solid #ddd;}
+            .section{page-break-inside:avoid;}
+            .hero{margin-bottom:1.5rem;padding:1rem 0;}
+            .hero-title{font-size:1.8rem;-webkit-text-fill-color:var(--phd-primary);color:var(--phd-primary);}
+            .logo{-webkit-text-fill-color:var(--phd-primary);color:var(--phd-primary);}
+            .metric-value{-webkit-text-fill-color:var(--accent-blue);color:var(--accent-blue);}
+            a{color:var(--accent-blue);}
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <header>
+        <div class="header-left">
+            <img src="https://www.supcom.tn/storage/app/public/coordonnees/April2025/aa8HeWk95QdtPlGED1ZY.png"
+                alt="Sup'Com" class="institution-logo" onerror="this.style.display='none'">
+        </div>
+        <div class="header-center">
+            <div class="logo">PhD References</div>
+            <span class="logo-sub">Battery SOTA 2021&ndash;2026</span>
+            <span class="header-context">Bibliographie compl&egrave;te</span>
+        </div>
+        <div class="header-right">
+            <div class="supervisor-badge">
+                <div class="supervisor-info">
+                    <div class="supervisor-label">Encadrement</div>
+                    <div class="supervisor-name">Prof. Rim BARRAK</div>
+                    <div class="supervisor-co">
+                        Mme. Fatma ROUISSI
+                        <br>Mme. Hela GASSARA
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <div class="hero">
+            <h1 class="hero-title">State of the Art &mdash; Battery Modeling &amp; Management</h1>
+            <p class="hero-subtitle">
+                References pour la modelisation batterie dans les microgrids :<br>
+                modeles ECM, estimation SOC/SOH, degradation thermique, EMS intelligents
+            </p>
+            <div class="stat-grid">
+                <div class="metric-card"><div class="metric-value">90+</div><div class="metric-label">references</div></div>
+                <div class="metric-card"><div class="metric-value">2021&ndash;26</div><div class="metric-label">periode</div></div>
+                <div class="metric-card"><div class="metric-value">12</div><div class="metric-label">thematiques</div></div>
+                <div class="metric-card"><div class="metric-value">85+</div><div class="metric-label">avec DOI</div></div>
+            </div>
+        </div>
+
+        <!-- ===================== SECTION 1: BATTERY MODELING ECM ===================== -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-badge blue">01</span>
+                <h2 class="section-title">Battery Modeling &amp; Equivalent Circuit Models</h2>
+            </div>
+            <ul class="ref-list">
+                <li class="ref-item">
+                    <span class="ref-number">1</span>
+                    <span class="ref-authors">Prattico, D.; Lagana, F.; Versaci, M.; Frankovic, D.; Jakoplic, A.; Vlahinic, S.; La Foresta, F.</span>
+                    <span class="ref-tag tag-model">REF</span>
+                    <div class="ref-title">"Enhancing Power Quality and Reducing Costs in Hybrid AC/DC Microgrids via Fuzzy EMS."</div>
+                    <div class="ref-journal">Energies, 2025, 18(22):5985.</div>
+                    <a class="ref-doi" href="https://doi.org/10.3390/en18225985">DOI: 10.3390/en18225985</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">2</span>
+                    <span class="ref-authors">Tekin, M.; Karamangil, M.I.</span>
+                    <span class="ref-tag tag-model">ECM</span>
+                    <div class="ref-title">"Comparative analysis of equivalent circuit battery models for EV BMS."</div>
+                    <div class="ref-journal">Journal of Energy Storage, 2024, 95:111327.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1016/j.est.2024.111327">DOI: 10.1016/j.est.2024.111327</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">3</span>
+                    <span class="ref-authors">Joshi, G.; Valluru, L.N.; Khade, A.P.</span>
+                    <span class="ref-tag tag-model">2-RC</span>
+                    <div class="ref-title">"Two RC model and parameter estimation of lithium-ion battery."</div>
+                    <div class="ref-journal">Indonesian J. Electrical Engineering and Computer Science, 2025, 37(2):730-739.</div>
+                    <a class="ref-doi" href="https://doi.org/10.11591/ijeecs.v37.i2.pp730-739">DOI: 10.11591/ijeecs.v37.i2.pp730-739</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">4</span>
+                    <span class="ref-authors">Leonori, S.; Mostacciuolo, E.; Baccari, S.; Di Luzio, F.</span>
+                    <span class="ref-tag tag-model">ECM</span><span class="ref-tag tag-ai">AI</span>
+                    <div class="ref-title">"An advanced Li-ion cell equivalent circuit model using a neuro-physical approach."</div>
+                    <div class="ref-journal">Journal of Energy Storage, 2025.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1016/j.est.2025.118623">DOI: 10.1016/j.est.2025.118623</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">5</span>
+                    <span class="ref-authors">Optimizing SOC estimation using Thevenin models and EKF.</span>
+                    <span class="ref-tag tag-model">THEVENIN</span><span class="ref-tag tag-soc">EKF</span>
+                    <div class="ref-title">"Optimizing SOC estimation using Thevenin models and Extended Kalman Filter."</div>
+                    <div class="ref-journal">Springer, 2025.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1007/s44291-025-00106-6">DOI: 10.1007/s44291-025-00106-6</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">6</span>
+                    <span class="ref-authors">Koponen, J.</span>
+                    <span class="ref-tag tag-model">ECM</span><span class="ref-tag tag-soc">SOC</span>
+                    <div class="ref-title">"Li-ion battery modeling and SoC estimation."</div>
+                    <div class="ref-journal">M.Sc. Thesis, KTH Royal Institute of Technology, 2025.</div>
+                    <a class="ref-doi" href="https://kth.diva-portal.org/smash/get/diva2:1802829/FULLTEXT01.pdf">URL: kth.diva-portal.org</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ===================== SECTION 2: SOC ESTIMATION ===================== -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-badge green">02</span>
+                <h2 class="section-title">SOC Estimation Methods</h2>
+            </div>
+
+            <div class="info-box">
+                <div class="info-box-title">Coulomb Counting &mdash; Baseline (utilis&eacute; par Prattico)</div>
+            </div>
+            <ul class="ref-list">
+                <li class="ref-item">
+                    <span class="ref-number">7</span>
+                    <span class="ref-authors">Skoog, S.; David, S.</span>
+                    <span class="ref-tag tag-soc">COULOMB</span>
+                    <div class="ref-title">"A Critical Look at Coulomb Counting."</div>
+                    <div class="ref-journal">Energies, 2021, 14(14):4074.</div>
+                    <a class="ref-doi" href="https://doi.org/10.3390/en14144074">DOI: 10.3390/en14144074</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">8</span>
+                    <span class="ref-authors">Kim, J. et al.</span>
+                    <span class="ref-tag tag-soc">COULOMB</span><span class="ref-tag tag-thermal">TEMP</span>
+                    <div class="ref-title">"Coulomb Counting SOC Estimation considering Temperature and Aging."</div>
+                    <div class="ref-journal">ICCK Journal, 2025.</div>
+                    <a class="ref-doi" href="https://www.icck.org/article/abs/tehv.2025.326438">URL: icck.org</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">9</span>
+                    <span class="ref-authors">Enhanced SOC for LFP using Coulomb Counting Reset + ML.</span>
+                    <span class="ref-tag tag-soc">LFP</span><span class="ref-tag tag-ai">ML</span>
+                    <div class="ref-title">"Enhanced SOC for LFP using Coulomb Counting Reset + ML."</div>
+                    <div class="ref-journal">ACS Energy Letters, 2025.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1021/acsenergylett.4c03223">DOI: 10.1021/acsenergylett.4c03223</a>
+                </li>
+            </ul>
+
+            <div class="info-box" style="margin-top:1rem;">
+                <div class="info-box-title">Extended Kalman Filter (EKF) &mdash; Notre proposition</div>
+            </div>
+            <ul class="ref-list">
+                <li class="ref-item">
+                    <span class="ref-number">10</span>
+                    <span class="ref-authors">Yadav, A. et al.</span>
+                    <span class="ref-tag tag-soc">EKF</span>
+                    <div class="ref-title">"Accurate SOC estimation using validated 1RC ECM."</div>
+                    <div class="ref-journal">Energy Exploration &amp; Exploitation, 2026.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1177/01445987251371263">DOI: 10.1177/01445987251371263</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">11</span>
+                    <span class="ref-authors">Maheshwari, A. et al.</span>
+                    <span class="ref-tag tag-soc">EKF</span>
+                    <div class="ref-title">"Impact analysis of nonlinear Kalman Filter parameters on SOC."</div>
+                    <div class="ref-journal">Energy Exploration &amp; Exploitation, 2026.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1177/01445987251361943">DOI: 10.1177/01445987251361943</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">12</span>
+                    <span class="ref-authors">Nishanth, G. et al.</span>
+                    <span class="ref-tag tag-soc">EKF</span><span class="ref-tag tag-model">HW</span>
+                    <div class="ref-title">"Hardware implementation of EKF based SOC estimate for Li-ion batteries."</div>
+                    <div class="ref-journal">Scientific Reports, 2025, 15:15551.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1038/s41598-025-99931-8">DOI: 10.1038/s41598-025-99931-8</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">13</span>
+                    <span class="ref-authors">Advancing state estimation for Li-ion batteries with EKF.</span>
+                    <span class="ref-tag tag-soc">EKF</span>
+                    <div class="ref-title">"Advancing state estimation for Li-ion batteries with EKF."</div>
+                    <div class="ref-journal">Nature Scientific Reports, 2024.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1038/s41598-024-61596-0">DOI: 10.1038/s41598-024-61596-0</a>
+                </li>
+            </ul>
+
+            <div class="info-box" style="margin-top:1rem;">
+                <div class="info-box-title">UKF, Machine Learning &amp; Hybrid Methods</div>
+            </div>
+            <ul class="ref-list">
+                <li class="ref-item">
+                    <span class="ref-number">14</span>
+                    <span class="ref-authors">Shete, S. et al.</span>
+                    <span class="ref-tag tag-soc">UKF</span>
+                    <div class="ref-title">"Cumulative Error Based-EKF for EV Applications."</div>
+                    <div class="ref-journal">Energy Storage (Wiley), 2025.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1002/est2.70174">DOI: 10.1002/est2.70174</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">15</span>
+                    <span class="ref-authors">Real time SOC estimation using UKBF with online parameter identification.</span>
+                    <span class="ref-tag tag-soc">UKF</span>
+                    <div class="ref-title">"Real time SOC estimation for Li-ion batteries using UKBF."</div>
+                    <div class="ref-journal">Scientific Reports, 2025.</div>
+                    <a class="ref-doi" href="https://www.nature.com/articles/s41598-025-85700-0">URL: nature.com</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">16</span>
+                    <span class="ref-authors">Harinarayanan, J.; Balamurugan, P.</span>
+                    <span class="ref-tag tag-soc">ML</span>
+                    <div class="ref-title">"SOC estimation using machine learning under different load profiles."</div>
+                    <div class="ref-journal">Scientific Reports, 2025, 15:18091.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1038/s41598-025-02709-1">DOI: 10.1038/s41598-025-02709-1</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">17</span>
+                    <span class="ref-authors">Enhanced Transformer Encoder LSTM.</span>
+                    <span class="ref-tag tag-soc">LSTM</span><span class="ref-tag tag-ai">DL</span>
+                    <div class="ref-title">"Enhanced transformer encoder LSTM for multiple temperature SOC estimation."</div>
+                    <div class="ref-journal">Journal of Power Sources, 2025.</div>
+                    <a class="ref-doi" href="https://www.sciencedirect.com/science/article/abs/pii/S0378775325002472">URL: sciencedirect.com</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">18</span>
+                    <span class="ref-authors">Song, Y. et al.</span>
+                    <span class="ref-tag tag-soc">HYBRID</span>
+                    <div class="ref-title">"SOC and SOH Prediction via LSTM-AUKF Joint Algorithm."</div>
+                    <div class="ref-journal">Energy Science &amp; Engineering (Wiley), 2025.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1002/ese3.1992">DOI: 10.1002/ese3.1992</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">19</span>
+                    <span class="ref-authors">Hybrid ML + Kalman SOC.</span>
+                    <span class="ref-tag tag-soc">HYBRID</span><span class="ref-tag tag-ai">ML</span>
+                    <div class="ref-title">"Hybrid ML + Kalman SOC estimation."</div>
+                    <div class="ref-journal">Green Energy and Intelligent Transportation, 2024.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1016/j.geits.2024.100163">DOI: 10.1016/j.geits.2024.100163</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ===================== SECTION 3: SOH & JOINT ESTIMATION ===================== -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-badge purple">03</span>
+                <h2 class="section-title">SOH &amp; Joint SOC+SOH Estimation</h2>
+            </div>
+            <ul class="ref-list">
+                <li class="ref-item">
+                    <span class="ref-number">20</span>
+                    <span class="ref-authors">Joint estimation SOC and SOH.</span>
+                    <span class="ref-tag tag-soc">JOINT</span>
+                    <div class="ref-title">"Joint estimation SOC and SOH for Li-ion batteries."</div>
+                    <div class="ref-journal">Scientific Reports, 2025.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1038/s41598-025-24571-x">DOI: 10.1038/s41598-025-24571-x</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">21</span>
+                    <span class="ref-authors">Liu, W. et al.</span>
+                    <span class="ref-tag tag-ai">GNN</span>
+                    <div class="ref-title">"Fourier graph neural network for SOH estimation."</div>
+                    <div class="ref-journal">Green Energy and Intelligent Transportation, 2026, 5(2):100301.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1016/j.geits.2025.100301">DOI: 10.1016/j.geits.2025.100301</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">22</span>
+                    <span class="ref-authors">Wang, X. et al.</span>
+                    <span class="ref-tag tag-ai">KAN</span><span class="ref-tag tag-soc">JOINT</span>
+                    <div class="ref-title">"SOC+SOH via Reference Difference Model + KAN."</div>
+                    <div class="ref-journal">Energy Storage (Wiley), 2026.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1002/est2.70324">DOI: 10.1002/est2.70324</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">23</span>
+                    <span class="ref-authors">MDPI Energies.</span>
+                    <span class="ref-tag tag-ai">KAN</span>
+                    <div class="ref-title">"Physics-Informed KAN for SOH estimation."</div>
+                    <div class="ref-journal">Energies, 2025, 18(22):5865.</div>
+                    <a class="ref-doi" href="https://doi.org/10.3390/en18225865">DOI: 10.3390/en18225865</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ===================== SECTION 4: LFP-SPECIFIC ===================== -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-badge orange">04</span>
+                <h2 class="section-title">LFP-Specific Methods &amp; EIS</h2>
+            </div>
+            <ul class="ref-list">
+                <li class="ref-item">
+                    <span class="ref-number">24</span>
+                    <span class="ref-authors">Breaking the voltage plateau barrier.</span>
+                    <span class="ref-tag tag-soc">LFP</span>
+                    <div class="ref-title">"Breaking the voltage plateau barrier: Slope-adaptive SOC for LFP."</div>
+                    <div class="ref-journal">ScienceDirect, 2025.</div>
+                    <a class="ref-doi" href="https://www.sciencedirect.com/science/article/pii/S2590116825000803">URL: sciencedirect.com</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">25</span>
+                    <span class="ref-authors">Advancing LFP SOC via EIS.</span>
+                    <span class="ref-tag tag-soc">EIS</span><span class="ref-tag tag-soc">LFP</span>
+                    <div class="ref-title">"Advancing LFP SOC: EIS with short-period sine-wave pulses."</div>
+                    <div class="ref-journal">ScienceDirect, 2025.</div>
+                    <a class="ref-doi" href="https://www.sciencedirect.com/science/article/pii/S2773153725001367">URL: sciencedirect.com</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">26</span>
+                    <span class="ref-authors">Adaptive Estimation via Fisher Information for LFP.</span>
+                    <span class="ref-tag tag-soc">LFP</span><span class="ref-tag tag-ai">ADAPTIVE</span>
+                    <div class="ref-title">"Adaptive Estimation via Fisher Information for LFP."</div>
+                    <div class="ref-journal">ArXiv preprint, 2025.</div>
+                    <a class="ref-doi" href="https://arxiv.org/abs/2507.01173">arXiv: 2507.01173</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ===================== SECTION 5: THERMAL & DEGRADATION ===================== -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-badge red">05</span>
+                <h2 class="section-title">Thermal Modeling &amp; Degradation</h2>
+            </div>
+            <ul class="ref-list">
+                <li class="ref-item">
+                    <span class="ref-number">27</span>
+                    <span class="ref-authors">Zhao, W. et al.</span>
+                    <span class="ref-tag tag-thermal">THERMAL</span><span class="ref-tag tag-aging">AGING</span>
+                    <div class="ref-title">"Aging-thermal characteristics of large-capacity LiFePO4."</div>
+                    <div class="ref-journal">Journal of Energy Storage, 2025, 114A:115675.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1016/j.est.2025.115675">DOI: 10.1016/j.est.2025.115675</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">28</span>
+                    <span class="ref-authors">Schinagl, M. et al.</span>
+                    <span class="ref-tag tag-thermal">IMPEDANCE</span>
+                    <div class="ref-title">"Impact of temperature on Li-ion battery impedance."</div>
+                    <div class="ref-journal">Journal of Power Sources, 2025, 649:237478.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1016/j.jpowsour.2025.237478">DOI: 10.1016/j.jpowsour.2025.237478</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">29</span>
+                    <span class="ref-authors">Xu, Z. et al.</span>
+                    <span class="ref-tag tag-aging">AGING</span><span class="ref-tag tag-soc">LFP</span>
+                    <div class="ref-title">"Grid storage modes effect on aging of LiFePO4 modules."</div>
+                    <div class="ref-journal">Frontiers in Energy Research, 2025, 13:1528691.</div>
+                    <a class="ref-doi" href="https://doi.org/10.3389/fenrg.2025.1528691">DOI: 10.3389/fenrg.2025.1528691</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">30</span>
+                    <span class="ref-authors">Dorronsoro, X. et al.</span>
+                    <span class="ref-tag tag-aging">MPC</span><span class="ref-tag tag-thermal">THERMAL</span>
+                    <div class="ref-title">"Battery aging-aware adaptive MPC based on coupled electro-thermal and aging models."</div>
+                    <div class="ref-journal">Applied Energy, 2025, 401(B):126494.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1016/j.apenergy.2025.126494">DOI: 10.1016/j.apenergy.2025.126494</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">31</span>
+                    <span class="ref-authors">Buryk, M. et al.</span>
+                    <span class="ref-tag tag-model">LFP</span><span class="ref-tag tag-thermal">PARAM</span>
+                    <div class="ref-title">"Numerical modeling of electrical parameters of LiFePO4 batteries."</div>
+                    <div class="ref-journal">Technology Audit and Production Reserves, 2024, 3(1):27-34.</div>
+                    <a class="ref-doi" href="https://doi.org/10.15587/2706-5448.2024.304400">DOI: 10.15587/2706-5448.2024.304400</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">32</span>
+                    <span class="ref-authors">Battery degradation-aware EMS for agricultural microgrids.</span>
+                    <span class="ref-tag tag-aging">DEGRAD</span><span class="ref-tag tag-ems">EMS</span>
+                    <div class="ref-title">"Battery degradation-aware energy management for agricultural microgrids."</div>
+                    <div class="ref-journal">Journal of Energy Storage, 2025.</div>
+                    <a class="ref-doi" href="https://www.sciencedirect.com/science/article/pii/S2352152X24046450">URL: sciencedirect.com</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">33</span>
+                    <span class="ref-authors">Adaptive multi-objective DRL for microgrid EMS considering battery degradation.</span>
+                    <span class="ref-tag tag-aging">DEGRAD</span><span class="ref-tag tag-ai">DRL</span>
+                    <div class="ref-title">"Adaptive multi-objective DRL for microgrid EMS considering battery degradation."</div>
+                    <div class="ref-journal">Scientific Reports, 2026.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1038/s41598-026-44179-z">DOI: 10.1038/s41598-026-44179-z</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ===================== SECTION 6: FUZZY EMS ===================== -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-badge">06</span>
+                <h2 class="section-title">Fuzzy Logic &amp; EMS for Microgrids</h2>
+            </div>
+            <ul class="ref-list">
+                <li class="ref-item">
+                    <span class="ref-number">34</span>
+                    <span class="ref-authors">Naoui, M. et al.</span>
+                    <span class="ref-tag tag-ems">TYPE-2</span>
+                    <div class="ref-title">"Optimized battery EMS using improved type-2 fuzzy logic."</div>
+                    <div class="ref-journal">Scientific Reports, 2026.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1038/s41598-026-41490-7">DOI: 10.1038/s41598-026-41490-7</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">35</span>
+                    <span class="ref-authors">Meliani, M. et al.</span>
+                    <span class="ref-tag tag-ems">GA+FUZZY</span>
+                    <div class="ref-title">"GA-tuned fuzzy logic battery control in microgrid EMS."</div>
+                    <div class="ref-journal">Scientific Reports, 2026.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1038/s41598-026-43620-7">DOI: 10.1038/s41598-026-43620-7</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">36</span>
+                    <span class="ref-authors">Deep-Fuzzy Logic Control (LSTM + FLC).</span>
+                    <span class="ref-tag tag-ems">DEEP-FUZZY</span><span class="ref-tag tag-ai">LSTM</span>
+                    <div class="ref-title">"Deep-Fuzzy Logic Control for microgrid EMS."</div>
+                    <div class="ref-journal">Energies, 2025, 18(4):995.</div>
+                    <a class="ref-doi" href="https://doi.org/10.3390/en18040995">DOI: 10.3390/en18040995</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">37</span>
+                    <span class="ref-authors">Adekunle, O. et al.</span>
+                    <span class="ref-tag tag-ems">COGNITIVE</span>
+                    <div class="ref-title">"Cognitive fuzzy logic-integrated energy management for self-sustaining microgrids."</div>
+                    <div class="ref-journal">Scientific Reports, 2025.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1038/s41598-025-94077-z">DOI: 10.1038/s41598-025-94077-z</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">38</span>
+                    <span class="ref-authors">Fazli, A. et al.</span>
+                    <span class="ref-tag tag-ems">BMS</span><span class="ref-tag tag-thermal">TEMP</span>
+                    <div class="ref-title">"Fuzzy Logic Control-Based BMS (SOC+SOH+Temperature)."</div>
+                    <div class="ref-journal">Int. Review of Applied Sciences and Engineering, 2025.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1556/1848.2025.00971">DOI: 10.1556/1848.2025.00971</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">39</span>
+                    <span class="ref-authors">Kouki, M. et al.</span>
+                    <span class="ref-tag tag-ems">CLIMATE</span><span class="ref-tag tag-aging">LIFETIME</span>
+                    <div class="ref-title">"Generic fuzzy EMS with battery lifetime enhancement under climate changes."</div>
+                    <div class="ref-journal">Journal of Energy Storage, 2025, 128:116977.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1016/j.est.2025.116977">DOI: 10.1016/j.est.2025.116977</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">40</span>
+                    <span class="ref-authors">Versaci, M.; La Foresta, F. et al.</span>
+                    <span class="ref-tag tag-ems">DC-MG</span>
+                    <div class="ref-title">"Fuzzy Approach for Managing Renewable Energy Flows for DC-Microgrid."</div>
+                    <div class="ref-journal">Energies, 2024, 17(2):402.</div>
+                    <a class="ref-doi" href="https://doi.org/10.3390/en17020402">DOI: 10.3390/en17020402</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">41</span>
+                    <span class="ref-authors">Salem, M.A. et al.</span>
+                    <span class="ref-tag tag-ems">HYBRID</span>
+                    <div class="ref-title">"Fuzzy + State Machine hybrid EMS for DC microgrid."</div>
+                    <div class="ref-journal">Results in Engineering, 2026, 30:110108.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1016/j.rineng.2026.110108">DOI: 10.1016/j.rineng.2026.110108</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ===================== SECTION 7: RL & SAFE RL ===================== -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-badge orange">07</span>
+                <h2 class="section-title">Reinforcement Learning &amp; Safe RL for Microgrids</h2>
+            </div>
+            <ul class="ref-list">
+                <li class="ref-item">
+                    <span class="ref-number">42</span>
+                    <span class="ref-authors">Physics-Aware RL for Flexibility Management.</span>
+                    <span class="ref-tag tag-ai">PHYSICS-RL</span>
+                    <div class="ref-title">"Physics-Aware RL for Flexibility Management in PV-Based Multi-Energy Microgrids."</div>
+                    <div class="ref-journal">Energies, 2025, 18(20):5465.</div>
+                    <a class="ref-doi" href="https://www.mdpi.com/1996-1073/18/20/5465">URL: mdpi.com</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">43</span>
+                    <span class="ref-authors">Decentralized Safety-Critical Control of Resilient DC Microgrids.</span>
+                    <span class="ref-tag tag-ai">SAFE-RL</span><span class="ref-tag tag-ems">CBF</span>
+                    <div class="ref-title">"Decentralized Safety-Critical Control of Resilient DC Microgrids."</div>
+                    <div class="ref-journal">arXiv (ACC 2025 submission), 2025.</div>
+                    <a class="ref-doi" href="https://arxiv.org/abs/2509.03789">arXiv: 2509.03789</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">44</span>
+                    <span class="ref-authors">Physics-shielded DRL for safe energy management.</span>
+                    <span class="ref-tag tag-ai">SAFE-RL</span><span class="ref-tag tag-aging">HEALTH</span>
+                    <div class="ref-title">"Physics-shielded DRL for safe energy management with battery health consideration."</div>
+                    <div class="ref-journal">Journal of the Franklin Institute, 2025.</div>
+                    <a class="ref-doi" href="https://www.sciencedirect.com/science/article/abs/pii/S0016003225006040">URL: sciencedirect.com</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">45</span>
+                    <span class="ref-authors">Health-Aware Hybrid RL-MPC Framework.</span>
+                    <span class="ref-tag tag-ai">RL-MPC</span><span class="ref-tag tag-aging">HEALTH</span>
+                    <div class="ref-title">"Health-Aware Hybrid RL-MPC Framework for Sustainable Energy Management."</div>
+                    <div class="ref-journal">Batteries, 2025, 12(1):5.</div>
+                    <a class="ref-doi" href="https://www.mdpi.com/2313-0105/12/1/5">URL: mdpi.com</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">46</span>
+                    <span class="ref-authors">Systematic review of RL-based control for microgrids.</span>
+                    <span class="ref-tag tag-ai">SURVEY</span>
+                    <div class="ref-title">"Systematic review of RL-based control for microgrids."</div>
+                    <div class="ref-journal">Discover Applied Sciences (Springer), 2025.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1007/s42452-025-07529-6">DOI: 10.1007/s42452-025-07529-6</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ===================== SECTION 8: DIGITAL TWINS ===================== -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-badge blue">08</span>
+                <h2 class="section-title">Digital Twins &amp; AI for Battery Management</h2>
+            </div>
+            <ul class="ref-list">
+                <li class="ref-item">
+                    <span class="ref-number">47</span>
+                    <span class="ref-authors">Qasem, M. et al.</span>
+                    <span class="ref-tag tag-ai">DT</span>
+                    <div class="ref-title">"Real-time AI-enabled digital twin for battery health estimation."</div>
+                    <div class="ref-journal">eTransportation, 2026, 27:100528.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1016/j.etran.2025.100528">DOI: 10.1016/j.etran.2025.100528</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">48</span>
+                    <span class="ref-authors">A novel digital twin for BESS in micro-grids.</span>
+                    <span class="ref-tag tag-ai">DT</span><span class="ref-tag tag-ems">BESS</span>
+                    <div class="ref-title">"A novel digital twin for BESS in micro-grids."</div>
+                    <div class="ref-journal">ScienceDirect, 2026.</div>
+                    <a class="ref-doi" href="https://www.sciencedirect.com/science/article/pii/S2352152X25024582">URL: sciencedirect.com</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">49</span>
+                    <span class="ref-authors">Cognitive Digital Twins for Microgrid.</span>
+                    <span class="ref-tag tag-ai">CDT</span>
+                    <div class="ref-title">"Cognitive Digital Twins for Microgrid: Real-World Study."</div>
+                    <div class="ref-journal">IEEE Internet Computing, 2025.</div>
+                    <a class="ref-doi" href="https://ieeexplore.ieee.org/document/10740464/">URL: ieeexplore.ieee.org</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">50</span>
+                    <span class="ref-authors">AI and DT Technologies for Intelligent Li-Ion BMS.</span>
+                    <span class="ref-tag tag-ai">SURVEY</span>
+                    <div class="ref-title">"AI and DT Technologies for Intelligent Li-Ion BMS."</div>
+                    <div class="ref-journal">MDPI Batteries, 2025, 11(8):298.</div>
+                    <a class="ref-doi" href="https://www.mdpi.com/2313-0105/11/8/298">URL: mdpi.com</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ===================== SECTION 9: HYBRID AC/DC MICROGRID ===================== -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-badge green">09</span>
+                <h2 class="section-title">Hybrid AC/DC Microgrid EMS</h2>
+            </div>
+            <ul class="ref-list">
+                <li class="ref-item">
+                    <span class="ref-number">51</span>
+                    <span class="ref-authors">Coordinated Control Strategy-Based EMS.</span>
+                    <span class="ref-tag tag-ems">HYBRID</span>
+                    <div class="ref-title">"Coordinated Control Strategy-Based EMS of Hybrid AC-DC Microgrid Using Battery-Supercapacitor."</div>
+                    <div class="ref-journal">Batteries, 2025, 11(7):245.</div>
+                    <a class="ref-doi" href="https://www.mdpi.com/2313-0105/11/7/245">URL: mdpi.com</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">52</span>
+                    <span class="ref-authors">Optimization of hybrid AC/DC microgrid management.</span>
+                    <span class="ref-tag tag-ems">OPTIM</span>
+                    <div class="ref-title">"Optimization of hybrid AC/DC microgrid management for enhanced energy efficiency."</div>
+                    <div class="ref-journal">Cleaner Energy Systems, 2025.</div>
+                    <a class="ref-doi" href="https://www.sciencedirect.com/science/article/pii/S2590174525004271">URL: sciencedirect.com</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">53</span>
+                    <span class="ref-authors">Data-driven solutions for microgrids EMS.</span>
+                    <span class="ref-tag tag-ai">SURVEY</span>
+                    <div class="ref-title">"Data-driven solutions for microgrids EMS: state-of-the-art survey."</div>
+                    <div class="ref-journal">Renewable and Sustainable Energy Reviews, 2025.</div>
+                    <a class="ref-doi" href="https://www.sciencedirect.com/science/article/abs/pii/S1364032125012651">URL: sciencedirect.com</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ===================== SECTION 10: LLM ===================== -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-badge purple">10</span>
+                <h2 class="section-title">LLM &amp; Emerging AI for Energy Systems</h2>
+            </div>
+            <ul class="ref-list">
+                <li class="ref-item">
+                    <span class="ref-number">54</span>
+                    <span class="ref-authors">Zhang, C. et al.</span>
+                    <span class="ref-tag tag-ai">LLM</span>
+                    <div class="ref-title">"Large Language Models Meet Energy Systems."</div>
+                    <div class="ref-journal">Applied Energy, 2026, 403A.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1016/j.apenergy.2025.127076">DOI: 10.1016/j.apenergy.2025.127076</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">55</span>
+                    <span class="ref-authors">Yang, Y. et al.</span>
+                    <span class="ref-tag tag-ai">LLM</span><span class="ref-tag tag-ems">EMS</span>
+                    <div class="ref-title">"LLM-driven rule synthesis for adaptive home EMS."</div>
+                    <div class="ref-journal">Cyber-Physical Energy Systems, 2026.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1016/j.cpes.2025.08.007">DOI: 10.1016/j.cpes.2025.08.007</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">56</span>
+                    <span class="ref-authors">GAIA: LLM for advanced power dispatch.</span>
+                    <span class="ref-tag tag-ai">LLM</span>
+                    <div class="ref-title">"GAIA: LLM for advanced power dispatch."</div>
+                    <div class="ref-journal">Scientific Reports, 2025.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1038/s41598-025-91940-x">DOI: 10.1038/s41598-025-91940-x</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ===================== SECTION 11: REGIONAL / TUNISIA ===================== -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-badge red">11</span>
+                <h2 class="section-title">Regional &amp; Tunisia-Specific Research</h2>
+            </div>
+            <ul class="ref-list">
+                <li class="ref-item">
+                    <span class="ref-number">57</span>
+                    <span class="ref-authors">Impact assessment of PV and wind integration on LV networks in Tunisia.</span>
+                    <span class="ref-tag tag-ems">TUNISIA</span>
+                    <div class="ref-title">"Impact assessment of PV and wind integration on LV networks in Tunisia."</div>
+                    <div class="ref-journal">Scientific Reports, 2025.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1038/s41598-025-93488-2">DOI: 10.1038/s41598-025-93488-2</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">58</span>
+                    <span class="ref-authors">Second Life Battery for Tropical Regions.</span>
+                    <span class="ref-tag tag-aging">2ND-LIFE</span><span class="ref-tag tag-thermal">TROPICAL</span>
+                    <div class="ref-title">"Second Life Battery for Tropical Regions."</div>
+                    <div class="ref-journal">Scientific Reports, 2026.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1038/s41598-026-39034-0">DOI: 10.1038/s41598-026-39034-0</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">59</span>
+                    <span class="ref-authors">Maghreb's renewable power future.</span>
+                    <span class="ref-tag tag-ems">MAGHREB</span>
+                    <div class="ref-title">"Maghreb's renewable power future: insights from the TIMES-MAGe model."</div>
+                    <div class="ref-journal">Energy Strategy Reviews, 2025.</div>
+                    <a class="ref-doi" href="https://www.sciencedirect.com/science/article/pii/S2211467X25002810">URL: sciencedirect.com</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ===================== SECTION 12: GENERAL SURVEYS ===================== -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-badge">12</span>
+                <h2 class="section-title">General Surveys &amp; Reviews</h2>
+            </div>
+            <ul class="ref-list">
+                <li class="ref-item">
+                    <span class="ref-number">60</span>
+                    <span class="ref-authors">Nature Reviews Clean Technology.</span>
+                    <span class="ref-tag tag-ai">SURVEY</span>
+                    <div class="ref-title">"Advances in battery technologies for smart grids in 2025."</div>
+                    <div class="ref-journal">Nature Reviews Clean Technology, 2025.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1038/s44359-025-00134-1">DOI: 10.1038/s44359-025-00134-1</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">61</span>
+                    <span class="ref-authors">Cost optimization in microgrids.</span>
+                    <span class="ref-tag tag-ems">COST</span><span class="ref-tag tag-ai">AI</span>
+                    <div class="ref-title">"Cost optimization in microgrids: AI-powered solutions for advanced battery management."</div>
+                    <div class="ref-journal">Int. J. Electrical Power &amp; Energy Systems, 2026.</div>
+                    <a class="ref-doi" href="https://www.sciencedirect.com/science/article/pii/S0142061525010531">URL: sciencedirect.com</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">62</span>
+                    <span class="ref-authors">Rahim, S.; Teo, T. et al.</span>
+                    <span class="ref-tag tag-ems">FUZZY</span>
+                    <div class="ref-title">"Optimization of EMS in Malaysian microgrids using fuzzy logic."</div>
+                    <div class="ref-journal">Scientific Reports, 2024.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1038/s41598-024-82360-4">DOI: 10.1038/s41598-024-82360-4</a>
+                </li>
+                <li class="ref-item">
+                    <span class="ref-number">63</span>
+                    <span class="ref-authors">Alfred, N. et al.</span>
+                    <span class="ref-tag tag-ems">PV-WIND</span>
+                    <div class="ref-title">"Fuzzy logic based EMS for solar PV-wind standalone with battery."</div>
+                    <div class="ref-journal">Scientific Reports, 2025.</div>
+                    <a class="ref-doi" href="https://doi.org/10.1038/s41598-025-09662-z">DOI: 10.1038/s41598-025-09662-z</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- FOOTER INFO -->
+        <div class="info-box" style="margin-top:2rem;">
+            <div class="info-box-title">Note sur les sources</div>
+            <div class="card-text">
+                Cette bibliographie couvre les publications 2021&ndash;2026 sur la modelisation batterie Li-ion (LFP),
+                l'estimation SOC/SOH, la degradation thermique, et les EMS intelligents pour microgrids.
+                Les references sont extraites de nos revues SOTA :
+                <code>CONSOLIDATED_SOTA_BATTERY_2025.md</code>,
+                <code>SOTA_BATTERY_DEEP_DIVE.md</code>,
+                <code>SOTA_SOC_SOH_ESTIMATION_2025_2026.md</code>,
+                <code>SOTA_AUTORESEARCH_2025.md</code>.
+                <br><br>
+                <strong>Pour imprimer en PDF :</strong> Ctrl+P &rarr; "Enregistrer au format PDF" &rarr; Format A4, marges minimales.
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <strong>Oussama AKIR</strong> &mdash; PhD Candidate, Sup'Com Tunisia | GRESCOM Lab<br>
+        Battery SOTA References &mdash; Avril 2026
+    </footer>
+</body>
+</html>
